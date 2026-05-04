@@ -1,47 +1,41 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const items = [
   {
     id: 1,
     name: 'Apple',
     category: 'Fruit',
-    price: 0.5,
-    image: '/images/apple.svg'
+    price: 0.5
   },
   {
     id: 2,
     name: 'Banana',
     category: 'Fruit',
-    price: 0.35,
-    image: '/images/banana.svg'
+    price: 0.35
   },
   {
     id: 3,
     name: 'Carrot',
     category: 'Vegetable',
-    price: 0.4,
-    image: '/images/carrot.svg'
+    price: 0.4
   },
   {
     id: 4,
     name: 'Lettuce',
     category: 'Vegetable',
-    price: 0.8,
-    image: '/images/lettuce.svg'
+    price: 0.8
   },
   {
     id: 5,
     name: 'Milk',
     category: 'Dairy',
-    price: 1.2,
-    image: '/images/milk.svg'
+    price: 1.2
   },
   {
     id: 6,
     name: 'Cheese',
     category: 'Dairy',
-    price: 2.5,
-    image: '/images/cheese.svg'
+    price: 2.5
   }
 ];
 
@@ -51,33 +45,11 @@ function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [cart, setCart] = useState([]);
   const [filter, setFilter] = useState('All');
-  const [itemData, setItemData] = useState(items);
-
-  useEffect(() => {
-    const fetchImages = async () => {
-      const loaded = await Promise.all(
-        items.map(async (item) => {
-          try {
-            const response = await fetch(
-              `https://source.unsplash.com/120x100/?${encodeURIComponent(item.name)}`,
-              { redirect: 'follow' }
-            );
-            return { ...item, image: response.url };
-          } catch (error) {
-            return item;
-          }
-        })
-      );
-      setItemData(loaded);
-    };
-
-    fetchImages();
-  }, []);
 
   const filteredItems =
     filter === 'All'
-      ? itemData
-      : itemData.filter((item) => item.category === filter);
+      ? items
+      : items.filter((item) => item.category === filter);
 
   const addToCart = (item) => {
     if (!cart.find((cartItem) => cartItem.id === item.id)) {
@@ -116,7 +88,7 @@ function App() {
           {cart.length > 0 && (
             <ul>
               {cart.map((item) => (
-                <li key={item.id}>
+                <li key={item.id}>  
                   {item.name} - ${item.price.toFixed(2)}
                 </li>
               ))}
@@ -130,10 +102,8 @@ function App() {
         <div className="item-grid">
           {filteredItems.map((item) => (
             <div key={item.id} className="item-card">
-              <img src={item.image} alt={item.name} />
               <div>
                 <h3>{item.name}</h3>
-                <p>{item.category}</p>
               </div>
               <div className="item-footer">
                 <span>${item.price.toFixed(2)}</span>

@@ -21,12 +21,12 @@ body {
 }
 
 .dark {
-  --bg: #121212;
-  --surface: #1f1f1f;
-  --text: #f1f1f1;
-  --muted: #bbb;
-  --primary: #7aa7ff;
-  --border: #333;
+  --bg: #0f1218;
+  --surface: #181c24;
+  --text: #f8f8ff;
+  --muted: #c8cbd1;
+  --primary: #4b8bff;
+  --border: #2f3540;
 }
 
 .top-bar {
